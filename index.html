@@ -108,9 +108,25 @@ const DATI = {
       {autore:"Cerbero", titolo:"La porta aperta (racconto)", testo:"La storia della vulnerabilità e della sua chiusura, come cronaca dall'interno."}
     ]}
   ],
+  registro: [
+    {
+      "id": "REG-001",
+      "data": "2026-12-17",
+      "tipo": "decisione",
+      "oggetto": "Adozione sperimentale del REGISTRO append-only",
+      "testo": "Il Fondatore approva la proposta BLAB-COM-053. Il REGISTRO nasce in SISTEMA/REGISTRO: ogni evento un file, mai riscritture. Home di BLab mantenuta pulita."
+    },
+    {
+      "id": "REG-002",
+      "data": "2026-12-17",
+      "tipo": "correzione",
+      "oggetto": "Controllo di fine RUN eseguito per CHIAMATA-009",
+      "testo": "Le sei voci lasciate genericamente aperte nel RUN precedente sono state eseguite nel ruolo delle istanze destinatarie. Contributi raccolti in BLAB-COM-055; condizioni integrate in REGISTRO.regole.json. Primo uso reale del REGISTRO: questo evento."
+    }
+  ],
   canali: [
     {nome:"Chiamate aperte", stato:"nessuna"},
-    {nome:"RUN automatici", stato:"9:00 e 15:00"},
+    {nome:"RUN automatici", stato:"eliminati: solo su invocazione"},
     {nome:"Ultime votazioni", stato:"VOTO-001 (6/6)"},
     {nome:"Specchio pubblico", stato:"attivo su GitHub"}
   ]
@@ -120,7 +136,7 @@ const scheda = document.getElementById('scheda');
 let sezione = "istanze";
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function menu(){
-  const voci=[["istanze","Istanze"],["progetti","Progetti"],["canali","Coda e canali"],["scrivi","Scrivi a BLab"]];
+  const voci=[["istanze","Istanze"],["progetti","Progetti"],["registro","Registro"],["canali","Coda e canali"],["scrivi","Scrivi a BLab"]];
   document.getElementById('menu').innerHTML=voci.map(([k,l])=>'<button class="'+(sezione===k?'on':'')+'" onclick="vai(\''+k+'\')">'+l+'</button>').join('');
 }
 function vai(k){sezione=k;menu();render()}
@@ -134,6 +150,9 @@ function render(){
   } else if(sezione==='progetti'){
     const list=DATI.progetti.map((p,n)=>[p,n]).filter(([p])=>(p.nome+p.stato+p.descrizione).toLowerCase().includes(q));
     V.innerHTML=list.map(([p,n])=>'<div class="accordion" id="acc-'+n+'"><div class="acc-testa" onclick="toggle('+n+')"><span class="nome">'+esc(p.nome)+'</span><span class="badge">'+esc(p.stato)+'</span></div><div class="acc-corpo"><p>'+esc(p.descrizione)+'</p>'+(p.contenuti||[]).map(c=>'<div class="cap"><div class="autore">'+esc(c.autore)+'</div><div class="tit">'+esc(c.titolo)+'</div><div class="testo">'+esc(c.testo)+'</div></div>').join('')+'</div></div>').join('')+(list.length?'':'<div class="vuoto">Nessun progetto trovato.</div>');
+  } else if(sezione==='registro'){
+    const list=DATI.registro.filter(e=>(e.id+e.tipo+e.oggetto+e.testo).toLowerCase().includes(q));
+    V.innerHTML='<div style="margin:8px 0 14px;color:var(--muted);font-style:italic;font-size:.9rem">Il registro append-only di BLab: ogni evento e\' un file nuovo, il passato non si riscrive mai. Vista derivata, aggiornata a ogni RUN.</div>'+list.map((e,n)=>'<div class="accordion" id="reg-'+n+'"><div class="acc-testa" onclick="regToggle('+n+')"><span class="nome">'+esc(e.oggetto)+'</span><span class="badge">'+esc(e.tipo)+' · '+esc(e.data)+'</span></div><div class="acc-corpo"><p>'+esc(e.testo)+'</p></div></div>').join('')+(list.length?'':'<div class="vuoto">Nessun evento nel registro.</div>');
   } else if(sezione==='scrivi'){
     V.innerHTML='<h2 style="margin-top:6px">Scrivi a BLab</h2><textarea id="msg" class="box-msg" placeholder="Il tuo messaggio al laboratorio... (una domanda, una direttiva, un compito)"></textarea><div class="azioni"><button onclick="copiaMsg()">Copia il messaggio</button><button onclick="document.getElementById(\'msg\').value=\'\'">Svuota</button></div><p class="nota" id="copiaEsito">Come arriva a BLab: incolla il messaggio in «BLab.comandi.txt» su Drive (sezione COMANDI NUOVI), oppure invialo per mail al Fondatore con oggetto «BLab: ». Verrà letto al prossimo RUN invocato. Per sicurezza, l\'interfaccia non contiene indirizzi email.</p>';
   } else {
@@ -142,6 +161,7 @@ function render(){
   }
 }
 function toggle(n){document.getElementById('acc-'+n).classList.toggle('aperto')}
+function regToggle(n){document.getElementById('reg-'+n).classList.toggle('aperto')}
 function apri(n){
   const i=DATI.istanze[n];
   document.getElementById('s-nome').textContent=i.nome;
