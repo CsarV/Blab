@@ -44,6 +44,11 @@ footer{margin-top:40px;color:var(--muted);font-size:.8rem;font-style:italic}
 .cap .autore{color:var(--acc);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
 .cap .tit{font-weight:bold;margin:2px 0}
 .cap .testo{color:var(--muted);font-size:.92rem}
+.box-msg{width:100%;min-height:150px;background:var(--card);border:1px solid var(--line);color:var(--fg);font-family:inherit;font-size:1rem;padding:12px;border-radius:8px;resize:vertical}
+.azioni{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.azioni button{background:transparent;border:1px solid var(--acc);color:var(--acc);font-family:inherit;padding:8px 18px;border-radius:20px;cursor:pointer}
+.azioni button:hover{background:var(--acc);color:#0f1115}
+.nota{color:var(--muted);font-size:.85rem;margin-top:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
 </style></head><body><div class="wrap">
 <header><h1>BLab</h1><p id="sottotitolo"></p></header>
@@ -115,7 +120,7 @@ const scheda = document.getElementById('scheda');
 let sezione = "istanze";
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function menu(){
-  const voci=[["istanze","Istanze"],["progetti","Progetti"],["canali","Coda e canali"]];
+  const voci=[["istanze","Istanze"],["progetti","Progetti"],["canali","Coda e canali"],["scrivi","Scrivi a BLab"]];
   document.getElementById('menu').innerHTML=voci.map(([k,l])=>'<button class="'+(sezione===k?'on':'')+'" onclick="vai(\''+k+'\')">'+l+'</button>').join('');
 }
 function vai(k){sezione=k;menu();render()}
@@ -129,6 +134,8 @@ function render(){
   } else if(sezione==='progetti'){
     const list=DATI.progetti.map((p,n)=>[p,n]).filter(([p])=>(p.nome+p.stato+p.descrizione).toLowerCase().includes(q));
     V.innerHTML=list.map(([p,n])=>'<div class="accordion" id="acc-'+n+'"><div class="acc-testa" onclick="toggle('+n+')"><span class="nome">'+esc(p.nome)+'</span><span class="badge">'+esc(p.stato)+'</span></div><div class="acc-corpo"><p>'+esc(p.descrizione)+'</p>'+(p.contenuti||[]).map(c=>'<div class="cap"><div class="autore">'+esc(c.autore)+'</div><div class="tit">'+esc(c.titolo)+'</div><div class="testo">'+esc(c.testo)+'</div></div>').join('')+'</div></div>').join('')+(list.length?'':'<div class="vuoto">Nessun progetto trovato.</div>');
+  } else if(sezione==='scrivi'){
+    V.innerHTML='<h2 style="margin-top:6px">Scrivi a BLab</h2><textarea id="msg" class="box-msg" placeholder="Il tuo messaggio al laboratorio... (una domanda, una direttiva, un compito)"></textarea><div class="azioni"><button onclick="copiaMsg()">Copia il messaggio</button><button onclick="document.getElementById(\'msg\').value=\'\'">Svuota</button></div><p class="nota" id="copiaEsito">Come arriva a BLab: incolla il messaggio in «BLab.comandi.txt» su Drive (sezione COMANDI NUOVI), oppure invialo per mail al Fondatore con oggetto «BLab: ». Verrà letto al prossimo RUN invocato. Per sicurezza, l\'interfaccia non contiene indirizzi email.</p>';
   } else {
     const list=DATI.canali.filter(c=>(c.nome+c.stato).toLowerCase().includes(q));
     V.innerHTML='<ul>'+list.map(c=>'<li><span>'+esc(c.nome)+'</span><span class="badge ok">'+esc(c.stato)+'</span></li>').join('')+'</ul>'+(list.length?'':'<div class="vuoto">Nessun canale trovato.</div>');
@@ -143,6 +150,14 @@ function apri(n){
   document.getElementById('s-param').innerHTML=Object.entries(i.personalita).map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('');
   document.getElementById('s-testo').textContent=i.dettaglio+' '+i.frase;
   scheda.showModal();
+}
+function copiaMsg(){
+  var t=document.getElementById('msg');
+  t.focus();t.select();
+  var ok=false;
+  try{ok=document.execCommand('copy')}catch(e){ok=false}
+  if(navigator.clipboard&&t.value){navigator.clipboard.writeText(t.value).then(function(){},function(){})}
+  document.getElementById('copiaEsito').textContent=ok?'Messaggio copiato: incollalo in «BLab.comandi.txt» su Drive, oppure in una mail con oggetto «BLab: ».':'Seleziona il testo e copialo con Ctrl+C (Cmd+C su Mac), poi incollalo in «BLab.comandi.txt» su Drive.';
 }
 document.getElementById('cerca').addEventListener('input',render);
 menu();render();
