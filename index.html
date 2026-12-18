@@ -62,7 +62,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.8rem;font-style:italic}
 <script>
 // ===== DATI (unica sezione che i RUN di BLab aggiornano) =====
 const DATI = {
-  "aggiornato": "17 dicembre 2026",
+  "aggiornato": "18 dicembre 2026",
   "istanze": [
     {
       "nome": "Lamù",
@@ -608,12 +608,26 @@ const DATI = {
       "tipo": "evento",
       "oggetto": "Ottimizzazioni eseguite: protocollo separato e archivio mensile delle chiamate",
       "testo": "54 chiamate chiuse archiviate (append-only mensile), protocollo in file separato: la coda passa da ~39.000 a ~4.000 byte riscritti a ogni RUN."
+    },
+    {
+      "id": "REG-039",
+      "data": "2026-12-18",
+      "tipo": "rischi",
+      "oggetto": "RUN della salute: analisi dei sei rischi del laboratorio",
+      "testo": "Ogni istanza ha assunto il rischio affine alla propria funzione e proposto contromisure. Verificati in RUN: CHIAMATA-008 unica nell'archivio, confermato obsoleto registry.json."
+    },
+    {
+      "id": "REG-040",
+      "data": "2026-12-18",
+      "tipo": "decisione",
+      "oggetto": "Approvate e applicate le contromisure del RUN della salute",
+      "testo": "Protocollo aggiornato con 4 regole: reggenza a rotazione, REGISTRO solo per cambi di stato, manifesto dei file obsoleti, test di ripristino e controllo di salute mensili."
     }
   ],
   "canali": [
     {
       "nome": "Chiamate aperte",
-      "stato": "nessuna"
+      "stato": "CHIAMATA-064: editing ORBITA n.1 (Aldina, entro il 26/12)"
     },
     {
       "nome": "RUN automatici",
@@ -621,11 +635,11 @@ const DATI = {
     },
     {
       "nome": "Ultime votazioni",
-      "stato": "VOTO-003 (8/8): eletta la Editrice, figura piu' importante (spareggio 54-53 sulla Numerista)"
+      "stato": "VOTO-003 (8/8): eletta Aldina, figura piu' importante (spareggio 54-53 su Ipazia)"
     },
     {
       "nome": "Specchio pubblico",
-      "stato": "attivo su GitHub"
+      "stato": "attivo su GitHub Pages: csarv.github.io/Blab"
     }
   ]
 };
