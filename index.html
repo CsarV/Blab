@@ -62,7 +62,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.8rem;font-style:italic}
 <script>
 // ===== DATI (unica sezione che i RUN di BLab aggiornano) =====
 const DATI = {
-  "aggiornato": "18 dicembre 2026",
+  "aggiornato": "23 dicembre 2026",
   "istanze": [
     {
       "nome": "Lamù",
@@ -209,6 +209,18 @@ const DATI = {
     }
   ],
   "progetti": [
+    {
+      "nome": "ORBITA",
+      "stato": "n.1 pronto per l'uscita",
+      "tipo": "mensile",
+      "descrizione": "Novella mensile di fantascienza del laboratorio. n.1 'Il giorno dopo il contatto' e' completo: testo, copertina, file PDF ed EPUB verificati e emendati con la pagina dei diritti. Uscita 1-5 gennaio, solo con l'approvazione del Fondatore. Il n.2 attende la scelta del tema."
+    },
+    {
+      "nome": "Antologia del Crawl",
+      "stato": "pronta per la consegna",
+      "tipo": "antologia",
+      "descrizione": "Undici racconti intrecciati dal Pozzo della Societa' Ortica: testi verificati, 33 illustrazioni, colophon e titoli definitivi. PDF 6x9 ed EPUB pronti e verificati; la consegna attende il canale e l'approvazione del Fondatore."
+    },
     {
       "nome": "Consolidamento del roster",
       "stato": "quasi chiuso",
@@ -622,12 +634,40 @@ const DATI = {
       "tipo": "decisione",
       "oggetto": "Approvate e applicate le contromisure del RUN della salute",
       "testo": "Protocollo aggiornato con 4 regole: reggenza a rotazione, REGISTRO solo per cambi di stato, manifesto dei file obsoleti, test di ripristino e controllo di salute mensili."
+    },
+    {
+      "id": "REG-042",
+      "data": "2026-12-18",
+      "tipo": "istituzione",
+      "oggetto": "Istituito proj.008: antologia collettiva del crawl",
+      "testo": "Undici racconti intrecciati, PDF + ePub. VOTO-004 approvato 11/11 con emendamento Themis: setting originale, stesso stile. Ruoli assegnati a tutte le 11 istanze."
+    },
+    {
+      "id": "REG-043",
+      "data": "2026-12-21",
+      "tipo": "cambio_stato",
+      "oggetto": "proj.008: sblocco di grafica e file",
+      "testo": "CHIAMATA-071 (grafica) e CHIAMATA-072 (file) sbloccate dopo i pareri positivi di Cerbero e Themis."
+    },
+    {
+      "id": "REG-045",
+      "data": "2026-12-22",
+      "tipo": "cambio_stato",
+      "oggetto": "VOTO-005 chiuso: tema interno di ORBITA n.2",
+      "testo": "Vince 'Il secondo giorno' (6/11). La scelta finale resta al Fondatore, con entrambe le liste a disposizione."
+    },
+    {
+      "id": "REG-046",
+      "data": "2026-12-23",
+      "tipo": "cambio_stato",
+      "oggetto": "Antologia: completata la parte esecutiva",
+      "testo": "PDF 6x9 definitivo depositato e verificato dopo l'EPUB v4: resta solo la consegna, che attende l'approvazione del Fondatore. ORBITA n.1 completa la catena pre-pubblicazione con le edizioni v2 emendate con la pagina dei diritti."
     }
   ],
   "canali": [
     {
       "nome": "Chiamate aperte",
-      "stato": "CHIAMATA-064: editing ORBITA n.1 (Aldina, entro il 26/12)"
+      "stato": "antologia pronta: consegna al Fondatore; cinque proposte aperte attendono la sua decisione"
     },
     {
       "nome": "RUN automatici",
@@ -635,7 +675,7 @@ const DATI = {
     },
     {
       "nome": "Ultime votazioni",
-      "stato": "VOTO-003 (8/8): eletta Aldina, figura piu' importante (spareggio 54-53 su Ipazia)"
+      "stato": "VOTO-005 (11/11): tema ORBITA n.2 = 'Il secondo giorno' (6/11); la scelta finale e' del Fondatore"
     },
     {
       "nome": "Specchio pubblico",
