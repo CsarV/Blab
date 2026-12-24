@@ -51,4 +51,5 @@ jobs:
           echo "Job del laboratorio: nessuno. Quando il laboratorio depositera' job/*.json, questo passo li eseguira' e depositera' gli esiti in esiti/*.json."
 
       - name: Nota di chiusura
-        run: echo "Turno notturno BLab: banco verificato, nessun segreto toccato, nessuna porta aperta."
+        run: |
+          echo "Turno notturno BLab: banco verificato, nessun segreto toccato, nessuna porta aperta."
