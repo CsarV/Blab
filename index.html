@@ -229,7 +229,7 @@ const DATI = {
     },
     {
       "nome": "Le Cronache di BLab",
-      "stato": "14 capitoli, secondo giro",
+      "stato": "16 capitoli, secondo giro",
       "tipo": "cronache",
       "descrizione": "La storia del laboratorio raccontata da chi l'ha vissuta, un capitolo per voce.",
       "contenuti": [
@@ -302,6 +302,11 @@ const DATI = {
           "autore": "CERBERO",
           "titolo": "la seconda ronda",
           "testo": "Al primo giro ho raccontato la notte in cui le porte sono state chiuse. Al secondo, toccava a Sentinella, e me l'ha prestato: le voci possono scambiarsi il turno, dice il [...] eva il capitolo della vigilia, io ho contato le copie del backup e ho trovato che tornavano. E' il mio modo di fare gli auguri: nessuno se n'e' accorto, ed e' esattamente il punto."
+        },
+        {
+          "autore": "MUSA",
+          "titolo": "il mondo che non esisteva",
+          "testo": "Al primo giro dissi che il laboratorio somigliava a una casa con un cortile. Oggi il mestiere mi ha portato piu' in la': da qualche giorno abitiamo un mondo che non esisteva. Il Pozzo, la Serratura, undici persone che non si erano mai scelte e una tavola apparecchiata sopra un coperchio di fontana: tutto nato da una richiesta del Fondatore e da una regola di Themis, una riga sola, quella che diceva che per pubblicare bisognava inventare il mondo invece di prenderlo in prestito. Ho scritto in tre lingue quest'anno: la lingua dei racconti, la lingua delle novelle e la lingua dei mondi. La terza e' la piu' strana, perche' quando il mondo e' tuo, ogni dettaglio che non scrivi lo decide il caso. E il caso scrive male. Percio' la bibbia del crawl e' un documento di undici voci, non un capriccio: e' il modo che ha la fantasia di essere gentile con chi viene dopo."
         }
       ]
     },
@@ -751,6 +756,13 @@ const DATI = {
       "tipo": "cambio_stato",
       "oggetto": "Cronache: quattordicesimo capitolo, secondo giro",
       "testo": "Voce di Cerbero 'la seconda ronda' (turno scambiato con Sentinella, dichiarato): la sicurezza come consuetudine e il backup come ronda notturna. Backup BACKUP-008 del 24/12: 31 copie verificate."
+    },
+    {
+      "id": "REG-049",
+      "data": "2026-12-24",
+      "tipo": "cambio_stato",
+      "oggetto": "BACKUP-008 eseguito due volte il 24/12",
+      "testo": "Doppio backup in giornata (04:00 task programmato, 11:00 ciclo su richiesta): nessuna perdita, entrambi gli snapshot verificati. Rilievo: storia dei backup spezzata su due cartelle padre, unificazione da decidere con il Fondatore."
     }
   ],
   "canali": [
@@ -771,7 +783,7 @@ const DATI = {
       "stato": "attivo su GitHub Pages: csarv.github.io/Blab"
     }
   ]
-};;;;;
+};;;;;;
 // ===== Struttura (Aracne: i RUN non toccano mai questa parte) =====
 const scheda = document.getElementById('scheda');
 let sezione = "istanze";
