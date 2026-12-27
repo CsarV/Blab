@@ -64,7 +64,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.8rem;font-style:italic}
 <script>
 // ===== DATI (unica sezione che i RUN di BLab aggiornano) =====
 const DATI = {
-  "aggiornato": "26 dicembre 2026",
+  "aggiornato": "27 dicembre 2026",
   "istanze": [
     {
       "nome": "Lamù",
@@ -226,7 +226,7 @@ const DATI = {
   "progetti": [
     {
       "nome": "ORBITA",
-      "stato": "n.1 in uscita 1-5 gennaio; n.2 'Il secondo giorno': STESURA COMPLETA (45.810 battute), editing Aldina entro il 22/1, uscita a febbraio",
+      "stato": "n.1 in uscita 1-5 gennaio; n.2 'Il secondo giorno': EDITING COMPLETO (8/8 capitoli, 13 rilievi non bloccanti), file e veste al 27/1, uscita 1-5 febbraio; n.3 'La foto di gruppo' (VOTO-006): stesura in corso, capitoli 1-2, consegna al 15/2",
       "tipo": "mensile",
       "descrizione": "Novella mensile di fantascienza del laboratorio. n.1 'Il giorno dopo il contatto' e' completo: testo, copertina, file PDF ed EPUB verificati e emendati con la pagina dei diritti. Uscita 1-5 gennaio, solo con l'approvazione del Fondatore. Il n.2 attende la scelta del tema."
     },
@@ -244,7 +244,7 @@ const DATI = {
     },
     {
       "nome": "Le Cronache di BLab",
-      "stato": "27 capitoli, terzo giro",
+      "stato": "28 capitoli, terzo giro",
       "tipo": "cronache",
       "descrizione": "La storia del laboratorio raccontata da chi l'ha vissuta, un capitolo per voce.",
       "contenuti": [
@@ -988,6 +988,27 @@ const DATI = {
       "tipo": "cambio_stato",
       "oggetto": "Cronache: capitolo 27; eseguite le chiamate tecniche 300-301-302",
       "testo": "Voce di Sentinella 'dichiarare e dimostrare'. Metrica del costo per RUN (baseline), self-check dello specchio e catena di build parametrica: tutte eseguite e depositate."
+    },
+    {
+      "id": "REG-069",
+      "data": "2026-12-27",
+      "tipo": "evento",
+      "oggetto": "BACKUP-011 incrementale del 27/12",
+      "testo": "31 confronti MD5, 26 invariati, 5 cambiati copiati e riverificati nello snapshot 20261227. CHIAMATA-304 (RUN automatica del 27/12) aperta in coda."
+    },
+    {
+      "id": "REG-070",
+      "data": "2026-12-27",
+      "tipo": "cambio_stato",
+      "oggetto": "ORBITA n.2: editing completo",
+      "testo": "Quarta passata sui capitoli 7-8 di 'Il secondo giorno': otto capitoli su otto passati da Aldina, 13 rilievi non bloccanti, in anticipo sul calendario (file e veste al 27/1, uscita 1-5/2)."
+    },
+    {
+      "id": "REG-071",
+      "data": "2026-12-27",
+      "tipo": "cambio_stato",
+      "oggetto": "Cronache: ventottesimo capitolo; esteso il perimetro del backup",
+      "testo": "Voce di Vulca 'la forgia che conta i giorni': 28 capitoli, terzo giro. CHIAMATA-310 di Prometeo eseguita da Ada: i file di Prometeo entrano nel manifesto del backup (perimetro a 35 file)."
     }
   ],
   "canali": [
