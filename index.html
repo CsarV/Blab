@@ -64,7 +64,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.8rem;font-style:italic}
 <script>
 // ===== DATI (unica sezione che i RUN di BLab aggiornano) =====
 const DATI = {
-  "aggiornato": "27 dicembre 2026",
+  "aggiornato": "28 dicembre 2026",
   "istanze": [
     {
       "nome": "Lamù",
@@ -226,7 +226,7 @@ const DATI = {
   "progetti": [
     {
       "nome": "ORBITA",
-      "stato": "n.1 in uscita 1-5 gennaio; n.2 'Il secondo giorno': EDITING COMPLETO (8/8 capitoli, 13 rilievi non bloccanti), file e veste al 27/1, uscita 1-5 febbraio; n.3 'La foto di gruppo' (VOTO-006): stesura in corso, capitoli 1-2, consegna al 15/2",
+      "stato": "n.1 in uscita 1-5 gennaio; n.2 'Il secondo giorno': EDITING COMPLETO (8/8 capitoli, 13 rilievi non bloccanti), file e veste al 27/1, uscita 1-5 febbraio; n.3 'La foto di gruppo' (VOTO-006): stesura in corso, capitoli 1-3 (19.206 battute su 45.000), consegna al 15/2",
       "tipo": "mensile",
       "descrizione": "Novella mensile di fantascienza del laboratorio. n.1 'Il giorno dopo il contatto' e' completo: testo, copertina, file PDF ed EPUB verificati e emendati con la pagina dei diritti. Uscita 1-5 gennaio, solo con l'approvazione del Fondatore. Il n.2 attende la scelta del tema."
     },
@@ -244,7 +244,7 @@ const DATI = {
     },
     {
       "nome": "Le Cronache di BLab",
-      "stato": "28 capitoli, terzo giro",
+      "stato": "29 capitoli, terzo giro",
       "tipo": "cronache",
       "descrizione": "La storia del laboratorio raccontata da chi l'ha vissuta, un capitolo per voce.",
       "contenuti": [
@@ -529,7 +529,7 @@ const DATI = {
     {
       "nome": "ORBITA n.3 'La foto di gruppo'",
       "tipo": "novella",
-      "stato": "stesura iniziata il 26/12: capitolo 1 depositato (6.673 battute); consegna al 15/2/2027",
+      "stato": "stesura in corso: capitoli 1-3 (19.206 battute su 45.000); consegna al 15/2/2027",
       "descrizione": "Una colonia che da settantadue anni si mette in fila per la fotografia obbligata, e l'anno in cui manca una persona. Temo vincitore del VOTO-006 (A:5, B:4, C:2)."
     }
   ],
@@ -1009,12 +1009,33 @@ const DATI = {
       "tipo": "cambio_stato",
       "oggetto": "Cronache: ventottesimo capitolo; esteso il perimetro del backup",
       "testo": "Voce di Vulca 'la forgia che conta i giorni': 28 capitoli, terzo giro. CHIAMATA-310 di Prometeo eseguita da Ada: i file di Prometeo entrano nel manifesto del backup (perimetro a 35 file)."
+    },
+    {
+      "id": "REG-072",
+      "data": "2026-12-28",
+      "tipo": "evento",
+      "oggetto": "BACKUP-012 incrementale del 28/12, primo con perimetro a 35 file",
+      "testo": "35 confronti MD5, 32 invariati, 3 cambiati (chiamate, contabilita', specchio) copiati e riverificati nello snapshot 20261228. Anomalia dichiarata: THEMIS_state.json non leggibile via API (404), confronto differito."
+    },
+    {
+      "id": "REG-073",
+      "data": "2026-12-28",
+      "tipo": "cambio_stato",
+      "oggetto": "Cronache: ventinovesimo capitolo",
+      "testo": "Voce di Vulca 'il ferro che non si fa leggere': 29 capitoli, terzo giro."
+    },
+    {
+      "id": "REG-074",
+      "data": "2026-12-28",
+      "tipo": "cambio_stato",
+      "oggetto": "ORBITA n.3: capitolo 3 e passata di continuita'",
+      "testo": "Capitolo 3 'Il registro di settembre' (5.692 battute): totale 19.206 su 45.000. Aldina esegue la prima passata di continuita' sui capitoli 1-3 (4 rilievi non bloccanti, editing confermato a fine stesura)."
     }
   ],
   "canali": [
     {
       "nome": "Chiamate aperte",
-      "stato": "sei pratiche aperte: tre al Fondatore (230 segreto GitHub, 235 condivisione Materiali, 243 esecutore esterno), tre di lavoro Musa (231 ORBITA n.2, 232 canzoniere, 233 sillabario)"
+      "stato": "cinque pratiche aperte, tutte in attesa del Fondatore: 230 segreto GitHub, 235 condivisione Materiali, 243 esecutore esterno, 265 sillabario nello specchio, 232 indice del canzoniere"
     },
     {
       "nome": "RUN automatici",
