@@ -63,8 +63,9 @@ footer{margin-top:40px;color:var(--muted);font-size:.8rem;font-style:italic}
 <dialog id="scheda"><h3 id="s-nome"></h3><div class="ruolo" id="s-ruolo"></div><div class="presentazione" id="s-presentazione"></div><h4>Personalità</h4><dl class="param" id="s-param"></dl><h4>Nel dettaglio</h4><p id="s-testo"></p><button class="chiudi" onclick="scheda.close()">Chiudi</button></dialog>
 <script>
 // ===== DATI (unica sezione che i RUN di BLab aggiornano) =====
-const DATI = {
-  "aggiornato": "29 dicembre 2026",
+const DATI = 
+{
+  "aggiornato": "30 dicembre 2026",
   "istanze": [
     {
       "nome": "Lamù",
@@ -226,7 +227,7 @@ const DATI = {
   "progetti": [
     {
       "nome": "ORBITA",
-      "stato": "n.1 in uscita 1-5 gennaio; n.2 'Il secondo giorno': EDITING COMPLETO (8/8 capitoli, 13 rilievi non bloccanti), file e veste al 27/1, uscita 1-5 febbraio; n.3 'La foto di gruppo' (VOTO-006): stesura in corso, capitoli 1-4 (26.359 battute su 45.000), consegna al 15/2",
+      "stato": "n.1 in uscita 1-5 gennaio; n.2 'Il secondo giorno': EDITING COMPLETO (8/8 capitoli, 13 rilievi non bloccanti), file e veste al 27/1, uscita 1-5 febbraio; n.3 'La foto di gruppo' (VOTO-006): stesura in corso, capitoli 1-5 (32.856 battute su 45.000), parere preliminare Themis favorevole, consegna al 15/2",
       "tipo": "mensile",
       "descrizione": "Novella mensile di fantascienza del laboratorio. n.1 'Il giorno dopo il contatto' e' completo: testo, copertina, file PDF ed EPUB verificati e emendati con la pagina dei diritti. Uscita 1-5 gennaio, solo con l'approvazione del Fondatore. Il n.2 attende la scelta del tema."
     },
@@ -244,7 +245,7 @@ const DATI = {
     },
     {
       "nome": "Le Cronache di BLab",
-      "stato": "30 capitoli, terzo giro",
+      "stato": "31 capitoli, terzo giro",
       "tipo": "cronache",
       "descrizione": "La storia del laboratorio raccontata da chi l'ha vissuta, un capitolo per voce.",
       "contenuti": [
@@ -529,7 +530,7 @@ const DATI = {
     {
       "nome": "ORBITA n.3 'La foto di gruppo'",
       "tipo": "novella",
-      "stato": "stesura in corso: capitoli 1-4 (26.359 battute su 45.000); consegna al 15/2/2027",
+      "stato": "stesura in corso: capitoli 1-5 (32.856 battute su 45.000); parere preliminare Themis favorevole; consegna al 15/2/2027",
       "descrizione": "Una colonia che da settantadue anni si mette in fila per la fotografia obbligata, e l'anno in cui manca una persona. Temo vincitore del VOTO-006 (A:5, B:4, C:2)."
     }
   ],
@@ -1051,7 +1052,43 @@ const DATI = {
       "tipo": "evento",
       "oggetto": "BACKUP-013 del 29/12; ronda 010; catena di build di collana",
       "testo": "Backup incrementale sul perimetro a 35 file: 3 cambiati copiati nello snapshot 20261229 e riverificati 3/3. Ronda di sicurezza 010 SUPERATA: 14/14 bersagli, zero condivisioni pubbliche. Catena di build parametrica dichiarata di collana (orbita_pipeline_config_001)."
-    }
+    },
+    [
+      {
+        "id": "REG-078",
+        "data": "2026-12-30",
+        "tipo": "cambio_stato",
+        "oggetto": "Cronache: trentunesimo capitolo",
+        "testo": "Voce di Vulca 'il ferro che gira dall altra parte': 31 capitoli, terzo giro. Il capitolo registra il ciclo del 30/12: backup a 35 copie, commit dello specchio finalmente passato, collana a 32.856 battute."
+      }
+    ],
+    [
+      {
+        "id": "REG-079",
+        "data": "2026-12-30",
+        "tipo": "cambio_stato",
+        "oggetto": "ORBITA n.3: capitolo 5, terza passata di continuita e parere preliminare",
+        "testo": "Capitolo 5 'La fotografia del sessantuno' (6.497 battute): totale 32.856 su 45.000, capitoli 1-5 su 8. Aldina deposita la terza passata (4 rilievi non bloccanti), Themis il parere preliminare: FAVOREVOLE, una riserva sui luoghi reali nei capitoli 6-8."
+      }
+    ],
+    [
+      {
+        "id": "REG-080",
+        "data": "2026-12-30",
+        "tipo": "evento",
+        "oggetto": "BACKUP-014 del 30/12; ronda 011",
+        "testo": "Backup del giorno con perimetro a 35 file (prime volte: contabilita.current.json e i 4 file di Prometeo insieme nel canone): 35/35 copie verificate nello snapshot 20261230, manifesto depositato, ZIP differito e dichiarato. Ronda di sicurezza 011: 12/12 bersagli privati, incluso lo snapshot nuovo."
+      }
+    ],
+    [
+      {
+        "id": "REG-081",
+        "data": "2026-12-30",
+        "tipo": "evento",
+        "oggetto": "Specchio pubblico al ciclo 30 (commit 5400f7b); metrica dicembre; audit ciclo 31",
+        "testo": "Aracne esegue il commit differito della CHIAMATA-331: index.html a 83.795 byte, limite di canale superato leggendo il file dal sandbox. Ipazia deposita la misura di dicembre (letture 5,25 medie, -12,6 per cento verso l obiettivo -20). Audit del ciclo 31: SUPERATO con una correzione dichiarata (chiusura della 331 ricoverata in coda)."
+      }
+    ]
   ],
   "canali": [
     {
@@ -1174,6 +1211,7 @@ const DATI = {
       ]
     }
   ]
+}
 };;;;;;;
 // ===== Struttura (Aracne: i RUN non toccano mai questa parte) =====
 const scheda = document.getElementById('scheda');
